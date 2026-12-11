@@ -72,9 +72,7 @@ export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const hasUserInteracted = useRef(false)
 
-  // Don't show on entrance
-  if (currentScene === 'entrance') return null
-
+  // All hooks must be called before any early return
   useEffect(() => {
     musicApi
       .list()
@@ -149,6 +147,9 @@ export function MusicPlayer() {
   }
 
   const currentTrack = tracks[currentTrackIndex] || DEMO_TRACKS[0]
+
+  // Don't show on entrance — moved here after all hooks
+  if (currentScene === 'entrance') return null
 
   return (
     <div

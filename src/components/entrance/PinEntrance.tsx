@@ -4,6 +4,8 @@ import { FloatingPetals } from '@/components/ui/FloatingPetals'
 import { GlowParticles } from '@/components/ui/GlowParticles'
 import { useAppStore } from '@/app/store'
 import { authApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
+import bcrypt from 'bcryptjs'
 
 const PIN_LENGTH = 4
 const KEYPAD = [
@@ -57,13 +59,34 @@ export function PinEntrance() {
             }, 1200)
           }
         } catch (err) {
-          // Offline/dev fallback: allow "0000" as demo PIN
-          const enteredPin = newPin.join('')
-          if (enteredPin === '0000') {
-            setStatus('success')
-            setAuthenticated('demo-session-token')
-            setTimeout(() => nextScene(), 1800)
-          } else {
+          // API not available locally — verify directly against Supabase
+          try {
+            const enteredPin = newPin.join('')
+            const { data, error } = await supabase
+              .from('pin_settings')
+              .select('pin_hash')
+              .single()
+
+            if (error || !data) throw new Error('no data')
+
+            const isValid = await bcrypt.compare(enteredPin, data.pin_hash)
+            if (isValid) {
+              setStatus('success')
+              setAuthenticated('local-session-token')
+              setTimeout(() => nextScene(), 1800)
+            } else {
+              setStatus('error')
+              setErrorMsg('Incorrect PIN. Try again.')
+              setShake(true)
+              setTimeout(() => {
+                setShake(false)
+                setStatus('idle')
+                setPin([])
+                setErrorMsg('')
+              }, 1200)
+            }
+          } catch {
+            // Last resort demo fallback
             setStatus('error')
             setErrorMsg('Incorrect PIN. Try again.')
             setShake(true)
