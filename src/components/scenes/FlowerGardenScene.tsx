@@ -28,29 +28,29 @@ const COLORS = [
 
 // x = % from left, y = % from bottom of garden area, size = % of screen width
 const BASE_ROSES: Rose[] = [
-  // Front row - large, at bottom
-  { id: 0,  x: 5,   y: 0,  size: 18, ...COLORS[0], delay: 0.0, swayPhase: 0,   zIndex: 5 },
-  { id: 1,  x: 16,  y: 0,  size: 16, ...COLORS[1], delay: 0.5, swayPhase: 1,   zIndex: 5 },
-  { id: 2,  x: 27,  y: 0,  size: 20, ...COLORS[2], delay: 0.3, swayPhase: 2,   zIndex: 5 },
-  { id: 3,  x: 38,  y: 0,  size: 17, ...COLORS[3], delay: 0.8, swayPhase: 3,   zIndex: 5 },
-  { id: 4,  x: 50,  y: 0,  size: 21, ...COLORS[4], delay: 0.1, swayPhase: 4,   zIndex: 5 },
-  { id: 5,  x: 61,  y: 0,  size: 18, ...COLORS[0], delay: 0.6, swayPhase: 5,   zIndex: 5 },
-  { id: 6,  x: 72,  y: 0,  size: 19, ...COLORS[2], delay: 0.4, swayPhase: 6,   zIndex: 5 },
-  { id: 7,  x: 83,  y: 0,  size: 16, ...COLORS[1], delay: 0.9, swayPhase: 7,   zIndex: 5 },
-  { id: 8,  x: 94,  y: 0,  size: 17, ...COLORS[3], delay: 0.2, swayPhase: 8,   zIndex: 5 },
-  // Mid row - slightly up and smaller
-  { id: 9,  x: 10,  y: 8,  size: 13, ...COLORS[1], delay: 1.2, swayPhase: 0.5, zIndex: 4 },
-  { id: 10, x: 22,  y: 8,  size: 14, ...COLORS[0], delay: 1.5, swayPhase: 1.5, zIndex: 4 },
-  { id: 11, x: 34,  y: 8,  size: 12, ...COLORS[2], delay: 1.0, swayPhase: 2.5, zIndex: 4 },
-  { id: 12, x: 46,  y: 8,  size: 15, ...COLORS[4], delay: 1.4, swayPhase: 3.5, zIndex: 4 },
-  { id: 13, x: 58,  y: 8,  size: 13, ...COLORS[1], delay: 1.1, swayPhase: 4.5, zIndex: 4 },
-  { id: 14, x: 70,  y: 8,  size: 14, ...COLORS[3], delay: 1.7, swayPhase: 5.5, zIndex: 4 },
-  { id: 15, x: 82,  y: 8,  size: 12, ...COLORS[0], delay: 1.3, swayPhase: 6.5, zIndex: 4 },
-  // Back row - higher up and smaller
-  { id: 16, x: 16,  y: 18, size: 10, ...COLORS[2], delay: 2.0, swayPhase: 1,   zIndex: 3 },
-  { id: 17, x: 40,  y: 18, size: 11, ...COLORS[4], delay: 2.3, swayPhase: 2,   zIndex: 3 },
-  { id: 18, x: 62,  y: 18, size: 10, ...COLORS[1], delay: 2.6, swayPhase: 3,   zIndex: 3 },
-  { id: 19, x: 85,  y: 18, size: 9,  ...COLORS[0], delay: 2.8, swayPhase: 4,   zIndex: 3 },
+  // Front row
+  { id: 0,  x: 5,   y: 0,  size: 9,  ...COLORS[0], delay: 0.0, swayPhase: 0,   zIndex: 5 },
+  { id: 1,  x: 16,  y: 0,  size: 8,  ...COLORS[1], delay: 0.5, swayPhase: 1,   zIndex: 5 },
+  { id: 2,  x: 27,  y: 0,  size: 10, ...COLORS[2], delay: 0.3, swayPhase: 2,   zIndex: 5 },
+  { id: 3,  x: 38,  y: 0,  size: 8,  ...COLORS[3], delay: 0.8, swayPhase: 3,   zIndex: 5 },
+  { id: 4,  x: 50,  y: 0,  size: 11, ...COLORS[4], delay: 0.1, swayPhase: 4,   zIndex: 5 },
+  { id: 5,  x: 61,  y: 0,  size: 9,  ...COLORS[0], delay: 0.6, swayPhase: 5,   zIndex: 5 },
+  { id: 6,  x: 72,  y: 0,  size: 10, ...COLORS[2], delay: 0.4, swayPhase: 6,   zIndex: 5 },
+  { id: 7,  x: 83,  y: 0,  size: 8,  ...COLORS[1], delay: 0.9, swayPhase: 7,   zIndex: 5 },
+  { id: 8,  x: 94,  y: 0,  size: 9,  ...COLORS[3], delay: 0.2, swayPhase: 8,   zIndex: 5 },
+  // Mid row
+  { id: 9,  x: 10,  y: 8,  size: 7,  ...COLORS[1], delay: 1.2, swayPhase: 0.5, zIndex: 4 },
+  { id: 10, x: 22,  y: 8,  size: 7,  ...COLORS[0], delay: 1.5, swayPhase: 1.5, zIndex: 4 },
+  { id: 11, x: 34,  y: 8,  size: 6,  ...COLORS[2], delay: 1.0, swayPhase: 2.5, zIndex: 4 },
+  { id: 12, x: 46,  y: 8,  size: 8,  ...COLORS[4], delay: 1.4, swayPhase: 3.5, zIndex: 4 },
+  { id: 13, x: 58,  y: 8,  size: 7,  ...COLORS[1], delay: 1.1, swayPhase: 4.5, zIndex: 4 },
+  { id: 14, x: 70,  y: 8,  size: 7,  ...COLORS[3], delay: 1.7, swayPhase: 5.5, zIndex: 4 },
+  { id: 15, x: 82,  y: 8,  size: 6,  ...COLORS[0], delay: 1.3, swayPhase: 6.5, zIndex: 4 },
+  // Back row
+  { id: 16, x: 16,  y: 18, size: 5,  ...COLORS[2], delay: 2.0, swayPhase: 1,   zIndex: 3 },
+  { id: 17, x: 40,  y: 18, size: 6,  ...COLORS[4], delay: 2.3, swayPhase: 2,   zIndex: 3 },
+  { id: 18, x: 62,  y: 18, size: 5,  ...COLORS[1], delay: 2.6, swayPhase: 3,   zIndex: 3 },
+  { id: 19, x: 85,  y: 18, size: 5,  ...COLORS[0], delay: 2.8, swayPhase: 4,   zIndex: 3 },
 ]
 
 function RoseSVG({
@@ -100,8 +100,8 @@ function RoseSVG({
 
   if (progress < 0.02 || containerWidth === 0) return null
 
-  // Size in pixels based on container width percentage
-  const sizePx = (rose.size / 100) * containerWidth
+  // Size in pixels — capped at 120px max so never too big on any screen
+  const sizePx = Math.min((rose.size / 100) * containerWidth, 120)
   const r = sizePx * progress
   const stemH = sizePx * 1.6 * progress
 
@@ -289,7 +289,7 @@ export function FlowerGardenScene() {
       id: nextTapId++,
       x: Math.max(5, Math.min(xPercent, 95)),
       y: yPercent,
-      size: 14 + Math.random() * 8,
+      size: 7 + Math.random() * 4,  // 7-11% of container width
       ...colorSet,
       delay: 0,
       swayPhase: Math.random() * Math.PI * 2,
