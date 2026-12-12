@@ -226,8 +226,8 @@ export function VideoCompilationScene() {
                 src={currentVideo.public_url}
                 style={{
                   width: '100%',
-                  maxHeight: '70vh',
-                  objectFit: 'contain', // ← no cropping, full video visible
+                  maxHeight: '75vh',
+                  objectFit: 'contain',
                   display: 'block',
                   background: '#000',
                 }}
@@ -383,17 +383,12 @@ export function VideoCompilationScene() {
           </div>
         </motion.div>
 
-        {/* Video title */}
-        {currentVideo && (
+        {/* Video title - only show description, hide raw filenames */}
+        {currentVideo?.description && (
           <motion.div key={currentIndex} initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ textAlign: 'center' }}>
-            <h3 className="font-serif-elegant" style={{ fontSize: 'clamp(1.1rem, 3vw, 1.5rem)', color: '#FDF6EC', marginBottom: '4px' }}>
-              {currentVideo.title}
-            </h3>
-            {currentVideo.description && (
-              <p style={{ color: 'rgba(253,246,236,0.6)', fontFamily: 'Lora, serif', fontSize: '0.9rem' }}>
-                {currentVideo.description}
-              </p>
-            )}
+            <p style={{ color: 'rgba(253,246,236,0.7)', fontFamily: 'Cormorant Garamond, serif', fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', fontStyle: 'italic' }}>
+              {currentVideo.description}
+            </p>
           </motion.div>
         )}
 
