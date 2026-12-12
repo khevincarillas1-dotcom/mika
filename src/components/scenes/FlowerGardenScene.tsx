@@ -7,201 +7,282 @@ import { useAppStore } from '@/app/store'
 
 interface Rose {
   id: number
-  x: number      // pixels from left
-  size: number   // base size
+  x: number
+  size: number
   color: string
+  darkColor: string
+  lightColor: string
   delay: number
   row: 'front' | 'mid' | 'back'
+  swayPhase: number
 }
 
 const ROSES: Rose[] = [
-  // Front row - large, bottom
-  { id: 0, x: 5,   size: 110, color: '#8B0000', delay: 0.0, row: 'front' },
-  { id: 1, x: 16,  size: 95,  color: '#E8718A', delay: 0.5, row: 'front' },
-  { id: 2, x: 28,  size: 120, color: '#C41E3A', delay: 0.3, row: 'front' },
-  { id: 3, x: 40,  size: 100, color: '#D4538A', delay: 0.8, row: 'front' },
-  { id: 4, x: 50,  size: 130, color: '#C41E3A', delay: 0.1, row: 'front' },
-  { id: 5, x: 61,  size: 105, color: '#9B1030', delay: 0.6, row: 'front' },
-  { id: 6, x: 72,  size: 115, color: '#E8718A', delay: 0.4, row: 'front' },
-  { id: 7, x: 83,  size: 90,  color: '#C41E3A', delay: 0.9, row: 'front' },
-  { id: 8, x: 92,  size: 100, color: '#8B0000', delay: 0.2, row: 'front' },
+  { id: 0,  x: 3,   size: 100, color: '#C41E3A', darkColor: '#7A0D1A', lightColor: '#E87090', delay: 0.0, row: 'front', swayPhase: 0 },
+  { id: 1,  x: 13,  size: 85,  color: '#9B1030', darkColor: '#5A0818', lightColor: '#C85070', delay: 0.5, row: 'front', swayPhase: 1 },
+  { id: 2,  x: 22,  size: 115, color: '#B01030', darkColor: '#6A0C1A', lightColor: '#D87090', delay: 0.3, row: 'front', swayPhase: 2 },
+  { id: 3,  x: 33,  size: 95,  color: '#CC2244', darkColor: '#7A0D22', lightColor: '#E890A8', delay: 0.8, row: 'front', swayPhase: 3 },
+  { id: 4,  x: 43,  size: 125, color: '#A01828', darkColor: '#600D18', lightColor: '#C87088', delay: 0.1, row: 'front', swayPhase: 4 },
+  { id: 5,  x: 54,  size: 100, color: '#C41E3A', darkColor: '#7A0D1A', lightColor: '#E87090', delay: 0.6, row: 'front', swayPhase: 5 },
+  { id: 6,  x: 64,  size: 110, color: '#B82040', darkColor: '#6A0D20', lightColor: '#D880A0', delay: 0.4, row: 'front', swayPhase: 6 },
+  { id: 7,  x: 75,  size: 90,  color: '#9B1030', darkColor: '#5A0818', lightColor: '#C06080', delay: 0.9, row: 'front', swayPhase: 7 },
+  { id: 8,  x: 85,  size: 105, color: '#C41E3A', darkColor: '#7A0D1A', lightColor: '#E87090', delay: 0.2, row: 'front', swayPhase: 8 },
+  { id: 9,  x: 95,  size: 80,  color: '#A82030', darkColor: '#600D18', lightColor: '#C87088', delay: 0.7, row: 'front', swayPhase: 9 },
   // Mid row
-  { id: 9,  x: 10,  size: 80, color: '#C41E3A', delay: 1.2, row: 'mid' },
-  { id: 10, x: 23,  size: 85, color: '#E8718A', delay: 1.5, row: 'mid' },
-  { id: 11, x: 36,  size: 75, color: '#8B0000', delay: 1.0, row: 'mid' },
-  { id: 12, x: 50,  size: 90, color: '#D4538A', delay: 1.3, row: 'mid' },
-  { id: 13, x: 63,  size: 80, color: '#C41E3A', delay: 1.6, row: 'mid' },
-  { id: 14, x: 76,  size: 85, color: '#F5C2CB', delay: 1.1, row: 'mid' },
-  { id: 15, x: 88,  size: 75, color: '#E8718A', delay: 1.8, row: 'mid' },
-  // Back row - small
-  { id: 16, x: 18, size: 60, color: '#8B0000', delay: 2.0, row: 'back' },
-  { id: 17, x: 44, size: 65, color: '#C41E3A', delay: 2.2, row: 'back' },
-  { id: 18, x: 68, size: 60, color: '#E8718A', delay: 2.4, row: 'back' },
+  { id: 10, x: 7,   size: 72,  color: '#8B0020', darkColor: '#4A0810', lightColor: '#B06070', delay: 1.2, row: 'mid', swayPhase: 0.5 },
+  { id: 11, x: 19,  size: 78,  color: '#C41E3A', darkColor: '#7A0D1A', lightColor: '#E87090', delay: 1.5, row: 'mid', swayPhase: 1.5 },
+  { id: 12, x: 31,  size: 68,  color: '#B01030', darkColor: '#6A0C18', lightColor: '#D07088', delay: 1.0, row: 'mid', swayPhase: 2.5 },
+  { id: 13, x: 47,  size: 82,  color: '#9B1030', darkColor: '#5A0818', lightColor: '#C06080', delay: 1.4, row: 'mid', swayPhase: 3.5 },
+  { id: 14, x: 59,  size: 75,  color: '#C41E3A', darkColor: '#7A0D1A', lightColor: '#E87090', delay: 1.1, row: 'mid', swayPhase: 4.5 },
+  { id: 15, x: 70,  size: 70,  color: '#A82030', darkColor: '#600D18', lightColor: '#C87088', delay: 1.7, row: 'mid', swayPhase: 5.5 },
+  { id: 16, x: 82,  size: 76,  color: '#8B0020', darkColor: '#4A0810', lightColor: '#B06070', delay: 1.3, row: 'mid', swayPhase: 6.5 },
+  // Back row
+  { id: 17, x: 25,  size: 55,  color: '#7A0018', darkColor: '#400810', lightColor: '#A05068', delay: 2.0, row: 'back', swayPhase: 1 },
+  { id: 18, x: 50,  size: 60,  color: '#8B0020', darkColor: '#4A0810', lightColor: '#B06070', delay: 2.3, row: 'back', swayPhase: 2 },
+  { id: 19, x: 74,  size: 55,  color: '#7A0018', darkColor: '#400810', lightColor: '#A05068', delay: 2.6, row: 'back', swayPhase: 3 },
 ]
 
-function RoseFlower({ rose, allBloom }: { rose: Rose; allBloom: boolean }) {
+function RoseSVG({ rose, allBloom }: { rose: Rose; allBloom: boolean }) {
   const [progress, setProgress] = useState(0)
   const rafRef = useRef<number>(0)
   const startRef = useRef<number | null>(null)
+  const [sway, setSway] = useState(0)
+  const swayRaf = useRef<number>(0)
 
-  const runAnimation = useCallback((duration: number, delayMs: number) => {
+  const runBloom = useCallback((duration: number, delayMs: number) => {
     startRef.current = null
     setProgress(0)
-    const timeout = setTimeout(() => {
+    const t = setTimeout(() => {
       const animate = (now: number) => {
-        if (startRef.current === null) startRef.current = now
+        if (!startRef.current) startRef.current = now
         const p = Math.min((now - startRef.current) / duration, 1)
-        const eased = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p
-        setProgress(eased)
+        setProgress(p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p)
         if (p < 1) rafRef.current = requestAnimationFrame(animate)
       }
       rafRef.current = requestAnimationFrame(animate)
     }, delayMs)
-    return timeout
+    return t
   }, [])
 
   useEffect(() => {
-    const t = runAnimation(3500, rose.delay * 1000)
-    return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current) }
-  }, [rose.delay, runAnimation])
+    const t = runBloom(4000, rose.delay * 1000)
+    // Gentle sway
+    const swayAnimate = (now: number) => {
+      setSway(Math.sin(now * 0.001 + rose.swayPhase) * 3)
+      swayRaf.current = requestAnimationFrame(swayAnimate)
+    }
+    swayRaf.current = requestAnimationFrame(swayAnimate)
+    return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current); cancelAnimationFrame(swayRaf.current) }
+  }, [rose.delay, rose.swayPhase, runBloom])
 
   useEffect(() => {
     if (allBloom) {
       cancelAnimationFrame(rafRef.current)
-      const t = runAnimation(1800, rose.id * 60)
+      const t = runBloom(2000, rose.id * 50)
       return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current) }
     }
-  }, [allBloom, rose.id, runAnimation])
-
-  const s = rose.size * progress
-  const stemH = rose.size * 1.4 * progress
-  const color = allBloom ? '#E8718A' : rose.color
-  const dark = '#7A0D1A'
-  const light = '#F8B4C8'
-  const green = '#2D6B1A'
+  }, [allBloom, rose.id, runBloom])
 
   if (progress < 0.02) return null
 
-  // Row-based vertical position
-  const bottomOffset = rose.row === 'front' ? 0 : rose.row === 'mid' ? 30 : 55
+  const r = rose.size * progress
+  const stemH = rose.size * 1.6 * progress
+  const color = allBloom ? '#D4538A' : rose.color
+  const dark = rose.darkColor
+  const light = rose.lightColor
+
+  const bottomOffset = rose.row === 'front' ? 0 : rose.row === 'mid' ? 20 : 45
 
   return (
     <div style={{
       position: 'absolute',
       bottom: bottomOffset,
       left: `${rose.x}%`,
-      transform: 'translateX(-50%)',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
+      transform: `translateX(-50%) rotate(${sway}deg)`,
+      transformOrigin: 'bottom center',
       pointerEvents: 'none',
+      zIndex: rose.row === 'front' ? 3 : rose.row === 'mid' ? 2 : 1,
     }}>
       <svg
-        width={s * 2.2}
-        height={stemH + s * 1.1}
-        viewBox={`${-s * 1.1} ${-s * 1.1} ${s * 2.2} ${stemH + s * 1.1}`}
+        width={r * 2.6}
+        height={stemH + r * 1.4}
+        viewBox={`${-r * 1.3} ${-r * 1.2} ${r * 2.6} ${stemH + r * 1.4}`}
         overflow="visible"
+        style={{ display: 'block' }}
       >
-        {/* Stem */}
+        {/* === STEM === */}
+        <defs>
+          <linearGradient id={`stem-${rose.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1A3A0A" />
+            <stop offset="50%" stopColor="#2D6B1A" />
+            <stop offset="100%" stopColor="#1A3A0A" />
+          </linearGradient>
+        </defs>
         <path
-          d={`M 0 ${stemH * 0.95} Q ${s * 0.15} ${stemH * 0.5} 0 0`}
-          stroke={green}
-          strokeWidth={Math.max(2, s * 0.06)}
+          d={`M 0 ${stemH * 0.98} C ${r * 0.1} ${stemH * 0.7} ${-r * 0.08} ${stemH * 0.4} 0 ${r * 0.1}`}
+          stroke={`url(#stem-${rose.id})`}
+          strokeWidth={Math.max(2.5, r * 0.08)}
           fill="none"
           strokeLinecap="round"
         />
 
-        {/* Left leaf */}
+        {/* === THORNS === */}
+        {progress > 0.3 && <>
+          <path d={`M ${-r * 0.03} ${stemH * 0.65} L ${-r * 0.25} ${stemH * 0.58} L ${-r * 0.02} ${stemH * 0.55}`} fill="#1A3A0A" />
+          <path d={`M ${r * 0.02} ${stemH * 0.42} L ${r * 0.22} ${stemH * 0.35} L ${r * 0.01} ${stemH * 0.32}`} fill="#1A3A0A" />
+        </>}
+
+        {/* === LEAVES === */}
         {progress > 0.2 && (
-          <ellipse
-            cx={-s * 0.35}
-            cy={stemH * 0.55}
-            rx={s * 0.3 * Math.min((progress - 0.2) / 0.4, 1)}
-            ry={s * 0.14 * Math.min((progress - 0.2) / 0.4, 1)}
-            fill={green}
-            transform={`rotate(-35, ${-s * 0.35}, ${stemH * 0.55})`}
-          />
+          <>
+            {/* Left leaf */}
+            <g transform={`translate(${-r * 0.04}, ${stemH * 0.6}) rotate(-45)`}>
+              <defs>
+                <linearGradient id={`leaf1-${rose.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#3A8A20" />
+                  <stop offset="100%" stopColor="#1A4A0A" />
+                </linearGradient>
+              </defs>
+              <ellipse
+                rx={r * 0.38 * Math.min((progress - 0.2) / 0.5, 1)}
+                ry={r * 0.17 * Math.min((progress - 0.2) / 0.5, 1)}
+                fill={`url(#leaf1-${rose.id})`}
+              />
+              {/* Leaf vein */}
+              <line x1={-r * 0.3} y1="0" x2={r * 0.3} y2="0"
+                stroke="#1A4A0A" strokeWidth="0.5" opacity="0.5"
+                strokeDasharray="2,2"
+              />
+            </g>
+            {/* Right leaf */}
+            <g transform={`translate(${r * 0.04}, ${stemH * 0.38}) rotate(40)`}>
+              <defs>
+                <linearGradient id={`leaf2-${rose.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#2D7A18" />
+                  <stop offset="100%" stopColor="#1A4A0A" />
+                </linearGradient>
+              </defs>
+              <ellipse
+                rx={r * 0.32 * Math.min((progress - 0.2) / 0.5, 1)}
+                ry={r * 0.14 * Math.min((progress - 0.2) / 0.5, 1)}
+                fill={`url(#leaf2-${rose.id})`}
+              />
+            </g>
+          </>
         )}
 
-        {/* Right leaf */}
-        {progress > 0.3 && (
-          <ellipse
-            cx={s * 0.35}
-            cy={stemH * 0.35}
-            rx={s * 0.28 * Math.min((progress - 0.3) / 0.4, 1)}
-            ry={s * 0.12 * Math.min((progress - 0.3) / 0.4, 1)}
-            fill="#3A7A28"
-            transform={`rotate(35, ${s * 0.35}, ${stemH * 0.35})`}
-          />
-        )}
-
-        {/* Rose head group at top of stem */}
+        {/* === ROSE HEAD === */}
         <g transform={`translate(0, 0)`}>
-          {/* Sepal */}
+          {/* Sepals */}
           {[0, 72, 144, 216, 288].map((deg, i) => {
-            const r = (deg * Math.PI) / 180
-            const sp = Math.min(progress * 2, 1)
+            const rad = (deg * Math.PI) / 180
+            const sp = Math.min(progress * 2.5, 1)
             return (
-              <ellipse key={`sp-${i}`}
-                cx={Math.cos(r) * s * 0.28 * sp}
-                cy={Math.sin(r) * s * 0.28 * sp + s * 0.15}
-                rx={s * 0.12 * sp} ry={s * 0.25 * sp}
-                fill={green} opacity={0.9}
-                transform={`rotate(${deg}, ${Math.cos(r) * s * 0.28 * sp}, ${Math.sin(r) * s * 0.28 * sp + s * 0.15})`}
+              <ellipse key={`sep-${i}`}
+                cx={Math.cos(rad) * r * 0.32 * sp}
+                cy={Math.sin(rad) * r * 0.32 * sp + r * 0.18}
+                rx={r * 0.1 * sp} ry={r * 0.28 * sp}
+                fill="#2A5A14"
+                transform={`rotate(${deg + 15}, ${Math.cos(rad) * r * 0.32 * sp}, ${Math.sin(rad) * r * 0.32 * sp + r * 0.18})`}
+                opacity={0.95}
               />
             )
           })}
 
-          {/* Outer petals */}
-          {progress > 0.5 && [0, 40, 80, 120, 160, 200, 240, 280, 320].map((deg, i) => {
-            const p2 = Math.min((progress - 0.5) / 0.5, 1)
-            const r = (deg * Math.PI) / 180
-            const dist = s * 0.6 * p2
+          {/* === OUTER PETALS (fully open) === */}
+          {progress > 0.45 && [0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((deg, i) => {
+            const p2 = Math.min((progress - 0.45) / 0.55, 1)
+            const rad = (deg * Math.PI) / 180
+            const dist = r * 0.72 * p2
+            const tiltX = Math.cos(rad) * 0.4 * p2
             return (
-              <ellipse key={`op-${i}`}
-                cx={Math.cos(r) * dist} cy={Math.sin(r) * dist}
-                rx={s * 0.28} ry={s * 0.44}
-                fill={light} opacity={0.8 * p2}
-                transform={`rotate(${deg}, ${Math.cos(r) * dist}, ${Math.sin(r) * dist})`}
-              />
+              <g key={`op-${i}`} transform={`translate(${Math.cos(rad) * dist}, ${Math.sin(rad) * dist}) rotate(${deg})`}>
+                <defs>
+                  <radialGradient id={`op-${rose.id}-${i}`} cx="50%" cy="80%" r="60%">
+                    <stop offset="0%" stopColor={light} stopOpacity="0.95" />
+                    <stop offset="60%" stopColor={color} stopOpacity="0.9" />
+                    <stop offset="100%" stopColor={dark} stopOpacity="0.8" />
+                  </radialGradient>
+                </defs>
+                <ellipse
+                  rx={r * 0.3}
+                  ry={r * 0.5}
+                  fill={`url(#op-${rose.id}-${i})`}
+                  opacity={0.88 * p2}
+                  transform={`rotate(${tiltX * 15}, 0, ${r * 0.5})`}
+                />
+                {/* Petal crease */}
+                <line x1="0" y1={-r * 0.1} x2="0" y2={r * 0.4}
+                  stroke={dark} strokeWidth="0.3" opacity={0.3 * p2}
+                />
+              </g>
             )
           })}
 
-          {/* Mid petals */}
-          {progress > 0.3 && [0, 60, 120, 180, 240, 300].map((deg, i) => {
-            const p2 = Math.min((progress - 0.3) / 0.7, 1)
-            const r = (deg * Math.PI) / 180
-            const dist = s * 0.38 * p2
+          {/* === MID PETALS === */}
+          {progress > 0.28 && [0, 51.4, 102.8, 154.2, 205.6, 257, 308.4].map((deg, i) => {
+            const p2 = Math.min((progress - 0.28) / 0.72, 1)
+            const rad = (deg * Math.PI) / 180
+            const dist = r * 0.44 * p2
             return (
-              <ellipse key={`mp-${i}`}
-                cx={Math.cos(r) * dist} cy={Math.sin(r) * dist}
-                rx={s * 0.22} ry={s * 0.36}
-                fill={color} opacity={0.92 * p2}
-                transform={`rotate(${deg}, ${Math.cos(r) * dist}, ${Math.sin(r) * dist})`}
-              />
+              <g key={`mp-${i}`} transform={`translate(${Math.cos(rad) * dist}, ${Math.sin(rad) * dist}) rotate(${deg})`}>
+                <defs>
+                  <radialGradient id={`mp-${rose.id}-${i}`} cx="50%" cy="70%" r="55%">
+                    <stop offset="0%" stopColor={light} stopOpacity="0.9" />
+                    <stop offset="50%" stopColor={color} stopOpacity="0.95" />
+                    <stop offset="100%" stopColor={dark} stopOpacity="0.85" />
+                  </radialGradient>
+                </defs>
+                <ellipse
+                  rx={r * 0.24}
+                  ry={r * 0.42}
+                  fill={`url(#mp-${rose.id}-${i})`}
+                  opacity={0.95 * p2}
+                />
+              </g>
             )
           })}
 
-          {/* Inner petals */}
+          {/* === INNER PETALS (tight spiral) === */}
           {[0, 72, 144, 216, 288].map((deg, i) => {
-            const r = (deg * Math.PI) / 180
-            const dist = s * 0.18 * progress
+            const rad = (deg * Math.PI) / 180
+            const dist = r * 0.2 * progress
             return (
-              <ellipse key={`ip-${i}`}
-                cx={Math.cos(r) * dist} cy={Math.sin(r) * dist}
-                rx={s * 0.16} ry={s * 0.25}
-                fill={dark} opacity={progress}
-                transform={`rotate(${deg}, ${Math.cos(r) * dist}, ${Math.sin(r) * dist})`}
+              <g key={`ip-${i}`} transform={`translate(${Math.cos(rad) * dist}, ${Math.sin(rad) * dist}) rotate(${deg})`}>
+                <ellipse
+                  rx={r * 0.17 * progress}
+                  ry={r * 0.3 * progress}
+                  fill={dark}
+                  opacity={0.95 * progress}
+                />
+              </g>
+            )
+          })}
+
+          {/* === CENTER === */}
+          <defs>
+            <radialGradient id={`center-${rose.id}`} cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stopColor="#8B2020" />
+              <stop offset="100%" stopColor={dark} />
+            </radialGradient>
+          </defs>
+          <circle r={r * 0.15 * progress} fill={`url(#center-${rose.id})`} opacity={progress} />
+          {/* Stamen dots */}
+          {progress > 0.7 && [0, 60, 120, 180, 240, 300].map((deg, i) => {
+            const rad = (deg * Math.PI) / 180
+            return (
+              <circle key={`stm-${i}`}
+                cx={Math.cos(rad) * r * 0.08}
+                cy={Math.sin(rad) * r * 0.08}
+                r={r * 0.025}
+                fill="#FFD080"
+                opacity={Math.min((progress - 0.7) / 0.3, 1) * 0.9}
               />
             )
           })}
 
-          {/* Center */}
-          <circle r={s * 0.13 * progress} fill={dark} opacity={progress} />
-          <circle r={s * 0.06 * progress} fill="#FFD0A0" opacity={progress * 0.9} />
-
-          {/* Glow */}
-          <circle r={s * 0.5 * progress} fill={color} opacity={0.06 * progress} />
+          {/* Soft glow */}
+          <circle r={r * 0.65 * progress} fill={color} opacity={0.04 * progress} />
         </g>
       </svg>
     </div>
@@ -231,12 +312,12 @@ export function FlowerGardenScene() {
       className="scene-container"
       onClick={handleClick}
       style={{
-        background: 'radial-gradient(ellipse at 50% 100%, #3D0A18 0%, #1A0510 40%, #0A0208 75%, #050108 100%)',
+        background: 'radial-gradient(ellipse at 50% 110%, #3D0A18 0%, #200810 30%, #0F0308 65%, #050108 100%)',
         overflow: 'hidden',
       }}
     >
-      <FloatingPetals count={20} />
-      <GlowParticles count={20} />
+      <FloatingPetals count={22} />
+      <GlowParticles count={22} />
 
       {/* Flower garden */}
       <div style={{
@@ -244,22 +325,30 @@ export function FlowerGardenScene() {
         bottom: 0,
         left: 0,
         right: 0,
-        height: '70%',
+        height: '75%',
         zIndex: 3,
       }}>
         {ROSES.map((rose) => (
-          <RoseFlower key={rose.id} rose={rose} allBloom={allBloom} />
+          <RoseSVG key={rose.id} rose={rose} allBloom={allBloom} />
         ))}
       </div>
 
       {/* Ground */}
       <div style={{
         position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: '80px',
-        background: 'linear-gradient(to top, #0A0208 0%, #150508 40%, transparent 100%)',
+        bottom: 0, left: 0, right: 0,
+        height: '70px',
+        background: 'linear-gradient(to top, #080108 0%, #100308 50%, transparent 100%)',
+        zIndex: 5,
+        pointerEvents: 'none',
+      }} />
+
+      {/* Atmospheric depth haze */}
+      <div style={{
+        position: 'absolute',
+        bottom: '55px', left: 0, right: 0,
+        height: '120px',
+        background: 'linear-gradient(to top, rgba(20,3,10,0.6) 0%, transparent 100%)',
         zIndex: 4,
         pointerEvents: 'none',
       }} />
@@ -269,7 +358,7 @@ export function FlowerGardenScene() {
         position: 'absolute',
         top: 0, left: 0, right: 0,
         height: '30%',
-        background: 'linear-gradient(to bottom, rgba(5,1,8,0.85) 0%, transparent 100%)',
+        background: 'linear-gradient(to bottom, rgba(5,1,8,0.9) 0%, transparent 100%)',
         zIndex: 4,
         pointerEvents: 'none',
       }} />
@@ -298,7 +387,7 @@ export function FlowerGardenScene() {
         ))}
       </AnimatePresence>
 
-      {/* Content overlay */}
+      {/* Content */}
       <div style={{
         position: 'absolute',
         inset: 0,
@@ -310,7 +399,6 @@ export function FlowerGardenScene() {
         padding: '40px 24px 60px',
         pointerEvents: 'none',
       }}>
-        {/* Title */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -332,7 +420,6 @@ export function FlowerGardenScene() {
           </h2>
         </motion.div>
 
-        {/* Buttons */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', pointerEvents: 'auto' }}>
           {!allBloom && (
             <motion.button
