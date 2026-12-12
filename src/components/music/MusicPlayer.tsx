@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useDragControls } from 'framer-motion'
 import { useAppStore } from '@/app/store'
 import { supabase } from '@/lib/supabase'
 import type { MusicTrack } from '@/types'
@@ -169,21 +169,30 @@ export function MusicPlayer() {
 
   const currentTrack = tracks[currentTrackIndex] || DEMO_TRACKS[0]
 
-  // Don't show on entrance — moved here after all hooks
+  const dragControls = useDragControls()
+
+  // Don't show on entrance
   if (currentScene === 'entrance') return null
 
   return (
-    <div
+    <motion.div
+      drag
+      dragControls={dragControls}
+      dragMomentum={false}
+      dragElastic={0}
+      whileDrag={{ scale: 1.05, opacity: 0.9 }}
       style={{
         position: 'fixed',
-        bottom: '80px',  // above the progress dots and continue buttons
+        bottom: '80px',
         right: '12px',
         zIndex: 200,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
         gap: '8px',
-        maxWidth: '180px', // prevent overflow on small screens
+        maxWidth: '180px',
+        cursor: 'grab',
+        touchAction: 'none',
       }}
     >
       {/* Expanded panel */}
@@ -316,13 +325,21 @@ export function MusicPlayer() {
           padding: '6px 10px',
           backdropFilter: 'blur(20px)',
           boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
-          cursor: 'pointer',
+          cursor: 'grab',
           maxWidth: '160px',
         }}
         onClick={handleTogglePlay}
-        whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
       >
+        {/* Drag indicator dots */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', opacity: 0.4, flexShrink: 0 }}>
+          {[0,1,2].map(i => (
+            <div key={i} style={{ display: 'flex', gap: '2px' }}>
+              <div style={{ width: 2, height: 2, borderRadius: '50%', background: '#D4AF7A' }} />
+              <div style={{ width: 2, height: 2, borderRadius: '50%', background: '#D4AF7A' }} />
+            </div>
+          ))}
+        </div>
         <SoundWaves playing={musicPlaying} />
         <span
           style={{
@@ -356,6 +373,6 @@ export function MusicPlayer() {
           {expanded ? '▼' : '▲'}
         </button>
       </motion.div>
-    </div>
+    </motion.div>
   )
 }
