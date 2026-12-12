@@ -171,11 +171,13 @@ export function AdminDashboard() {
       <div style={{ display: 'flex', flex: 1 }}>
         {/* Sidebar */}
         <div style={{
-          width: '200px',
-          minWidth: '200px',
+          width: 'clamp(56px, 20vw, 200px)',
+          minWidth: '56px',
           background: 'rgba(45,10,20,0.4)',
           borderRight: '1px solid rgba(232,113,138,0.15)',
           padding: '16px 0',
+          overflowY: 'auto',
+          flexShrink: 0,
         }}>
           {TABS.map((tab) => (
             <button

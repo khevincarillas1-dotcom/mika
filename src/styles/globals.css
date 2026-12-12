@@ -192,6 +192,60 @@ body {
 .animate-bloom { animation: bloom 1s ease-out forwards; }
 .animate-soundwave { animation: soundwave 0.8s ease-in-out infinite; }
 
+/* ============================================
+   MOBILE RESPONSIVE FIXES
+   ============================================ */
+
+/* Prevent iOS bounce scroll */
+html, body {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Allow internal scrolling in scenes that need it */
+.scene-scrollable {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  height: 100vh;
+}
+
+/* Touch targets — minimum 44px */
+button, .keypad-btn {
+  min-height: 44px;
+  min-width: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Keypad responsive */
+@media (max-width: 400px) {
+  .keypad-btn {
+    width: 64px !important;
+    height: 64px !important;
+    font-size: 1.3rem !important;
+  }
+}
+
+/* Admin sidebar on mobile */
+@media (max-width: 640px) {
+  .admin-sidebar {
+    width: 60px !important;
+    min-width: 60px !important;
+  }
+  .admin-sidebar span:last-child {
+    display: none;
+  }
+}
+
+/* Letter scene scrollable on small screens */
+@media (max-width: 768px) {
+  .letter-paper {
+    padding: 20px !important;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
