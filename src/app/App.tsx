@@ -32,13 +32,13 @@ function ProgressIndicator() {
 }
 
 export function App() {
-  const { isAuthenticated, currentScene, sessionToken, clearAuth, setSettings } = useAppStore()
+  const { isAuthenticated, currentScene, clearAuth, setSettings } = useAppStore()
 
-  // Verify session on mount - check token is still valid
+  // Always clear auth on fresh page load — PIN required every time
   useEffect(() => {
-    if (sessionToken === 'local-session-token' || sessionToken === 'demo-session-token') return
-    if (!sessionToken) clearAuth()
-  }, [])
+    clearAuth()
+    localStorage.removeItem('olu_session')
+  }, []) // empty deps = runs once on mount
 
   // Load ALL settings directly from Supabase when authenticated
   useEffect(() => {

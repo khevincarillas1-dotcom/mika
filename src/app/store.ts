@@ -146,10 +146,8 @@ export const useAppStore = create<AppState>()(
     {
       name: 'olu-store',
       partialize: (state) => ({
-        isAuthenticated: state.isAuthenticated,
-        sessionToken: state.sessionToken,
-        currentScene: state.currentScene,
-        sceneHistory: state.sceneHistory,
+        // Only persist music preferences — NOT auth or scene
+        // This ensures PIN screen always shows on fresh visit
         musicVolume: state.musicVolume,
         musicMuted: state.musicMuted,
         currentTrackIndex: state.currentTrackIndex,
