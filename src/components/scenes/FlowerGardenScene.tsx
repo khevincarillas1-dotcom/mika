@@ -26,38 +26,43 @@ const COLORS = [
   { color: '#A01828', darkColor: '#600D18', lightColor: '#D08098' },
 ]
 
+// Sizes are now in vw units (viewport width) so they scale on any screen
+// Mobile (375px): 12vw = 45px, Desktop (1440px): 12vw = 173px
 const BASE_ROSES: Rose[] = [
-  // Front row - tallest, biggest
-  { id: 0,  x: 3,   bottomPx: 0,  size: 170, ...COLORS[0], delay: 0.0, swayPhase: 0,   zIndex: 5 },
-  { id: 1,  x: 13,  bottomPx: 0,  size: 145, ...COLORS[1], delay: 0.5, swayPhase: 1,   zIndex: 5 },
-  { id: 2,  x: 22,  bottomPx: 0,  size: 190, ...COLORS[2], delay: 0.3, swayPhase: 2,   zIndex: 5 },
-  { id: 3,  x: 33,  bottomPx: 0,  size: 160, ...COLORS[3], delay: 0.8, swayPhase: 3,   zIndex: 5 },
-  { id: 4,  x: 43,  bottomPx: 0,  size: 200, ...COLORS[4], delay: 0.1, swayPhase: 4,   zIndex: 5 },
-  { id: 5,  x: 54,  bottomPx: 0,  size: 175, ...COLORS[0], delay: 0.6, swayPhase: 5,   zIndex: 5 },
-  { id: 6,  x: 64,  bottomPx: 0,  size: 185, ...COLORS[2], delay: 0.4, swayPhase: 6,   zIndex: 5 },
-  { id: 7,  x: 75,  bottomPx: 0,  size: 150, ...COLORS[1], delay: 0.9, swayPhase: 7,   zIndex: 5 },
-  { id: 8,  x: 85,  bottomPx: 0,  size: 180, ...COLORS[3], delay: 0.2, swayPhase: 8,   zIndex: 5 },
-  { id: 9,  x: 95,  bottomPx: 0,  size: 140, ...COLORS[4], delay: 0.7, swayPhase: 9,   zIndex: 5 },
+  // Front row
+  { id: 0,  x: 3,   bottomPx: 0,  size: 13, ...COLORS[0], delay: 0.0, swayPhase: 0,   zIndex: 5 },
+  { id: 1,  x: 13,  bottomPx: 0,  size: 11, ...COLORS[1], delay: 0.5, swayPhase: 1,   zIndex: 5 },
+  { id: 2,  x: 22,  bottomPx: 0,  size: 14, ...COLORS[2], delay: 0.3, swayPhase: 2,   zIndex: 5 },
+  { id: 3,  x: 33,  bottomPx: 0,  size: 12, ...COLORS[3], delay: 0.8, swayPhase: 3,   zIndex: 5 },
+  { id: 4,  x: 43,  bottomPx: 0,  size: 15, ...COLORS[4], delay: 0.1, swayPhase: 4,   zIndex: 5 },
+  { id: 5,  x: 54,  bottomPx: 0,  size: 13, ...COLORS[0], delay: 0.6, swayPhase: 5,   zIndex: 5 },
+  { id: 6,  x: 64,  bottomPx: 0,  size: 14, ...COLORS[2], delay: 0.4, swayPhase: 6,   zIndex: 5 },
+  { id: 7,  x: 75,  bottomPx: 0,  size: 11, ...COLORS[1], delay: 0.9, swayPhase: 7,   zIndex: 5 },
+  { id: 8,  x: 85,  bottomPx: 0,  size: 13, ...COLORS[3], delay: 0.2, swayPhase: 8,   zIndex: 5 },
+  { id: 9,  x: 95,  bottomPx: 0,  size: 11, ...COLORS[4], delay: 0.7, swayPhase: 9,   zIndex: 5 },
   // Mid row
-  { id: 10, x: 7,   bottomPx: 15, size: 125, ...COLORS[1], delay: 1.2, swayPhase: 0.5, zIndex: 4 },
-  { id: 11, x: 19,  bottomPx: 15, size: 135, ...COLORS[0], delay: 1.5, swayPhase: 1.5, zIndex: 4 },
-  { id: 12, x: 31,  bottomPx: 15, size: 118, ...COLORS[2], delay: 1.0, swayPhase: 2.5, zIndex: 4 },
-  { id: 13, x: 47,  bottomPx: 15, size: 140, ...COLORS[4], delay: 1.4, swayPhase: 3.5, zIndex: 4 },
-  { id: 14, x: 59,  bottomPx: 15, size: 128, ...COLORS[1], delay: 1.1, swayPhase: 4.5, zIndex: 4 },
-  { id: 15, x: 70,  bottomPx: 15, size: 122, ...COLORS[3], delay: 1.7, swayPhase: 5.5, zIndex: 4 },
-  { id: 16, x: 82,  bottomPx: 15, size: 130, ...COLORS[0], delay: 1.3, swayPhase: 6.5, zIndex: 4 },
+  { id: 10, x: 7,   bottomPx: 0,  size: 9,  ...COLORS[1], delay: 1.2, swayPhase: 0.5, zIndex: 4 },
+  { id: 11, x: 19,  bottomPx: 0,  size: 10, ...COLORS[0], delay: 1.5, swayPhase: 1.5, zIndex: 4 },
+  { id: 12, x: 31,  bottomPx: 0,  size: 9,  ...COLORS[2], delay: 1.0, swayPhase: 2.5, zIndex: 4 },
+  { id: 13, x: 47,  bottomPx: 0,  size: 10, ...COLORS[4], delay: 1.4, swayPhase: 3.5, zIndex: 4 },
+  { id: 14, x: 59,  bottomPx: 0,  size: 9,  ...COLORS[1], delay: 1.1, swayPhase: 4.5, zIndex: 4 },
+  { id: 15, x: 70,  bottomPx: 0,  size: 9,  ...COLORS[3], delay: 1.7, swayPhase: 5.5, zIndex: 4 },
+  { id: 16, x: 82,  bottomPx: 0,  size: 10, ...COLORS[0], delay: 1.3, swayPhase: 6.5, zIndex: 4 },
   // Back row
-  { id: 17, x: 25,  bottomPx: 35, size: 100, ...COLORS[2], delay: 2.0, swayPhase: 1,   zIndex: 3 },
-  { id: 18, x: 50,  bottomPx: 35, size: 110, ...COLORS[4], delay: 2.3, swayPhase: 2,   zIndex: 3 },
-  { id: 19, x: 74,  bottomPx: 35, size: 100, ...COLORS[1], delay: 2.6, swayPhase: 3,   zIndex: 3 },
+  { id: 17, x: 25,  bottomPx: 0,  size: 7,  ...COLORS[2], delay: 2.0, swayPhase: 1,   zIndex: 3 },
+  { id: 18, x: 50,  bottomPx: 0,  size: 8,  ...COLORS[4], delay: 2.3, swayPhase: 2,   zIndex: 3 },
+  { id: 19, x: 74,  bottomPx: 0,  size: 7,  ...COLORS[1], delay: 2.6, swayPhase: 3,   zIndex: 3 },
 ]
 
 function RoseSVG({ rose, allBloom, instant = false }: { rose: Rose; allBloom: boolean; instant?: boolean }) {
-  const [progress, setProgress] = useState(instant ? 0 : 0)
+  const [progress, setProgress] = useState(0)
   const rafRef = useRef<number>(0)
   const startRef = useRef<number | null>(null)
   const [sway, setSway] = useState(0)
   const swayRaf = useRef<number>(0)
+
+  // Convert vw to px — responsive on any screen size
+  const px = (rose.size / 100) * window.innerWidth
 
   const runBloom = useCallback((duration: number, delayMs: number) => {
     startRef.current = null
@@ -96,8 +101,8 @@ function RoseSVG({ rose, allBloom, instant = false }: { rose: Rose; allBloom: bo
 
   if (progress < 0.02) return null
 
-  const r = rose.size * progress
-  const stemH = rose.size * 1.7 * progress
+  const r = px * progress
+  const stemH = px * 1.7 * progress
   const color = allBloom ? '#D4538A' : rose.color
   const dark = rose.darkColor
   const light = rose.lightColor
@@ -286,7 +291,7 @@ export function FlowerGardenScene() {
       id: nextTapId++,
       x: xPercent,
       bottomPx: Math.min(bottomPx, 60),
-      size: 100 + Math.random() * 80,
+      size: 8 + Math.random() * 6, // 8–14vw
       ...colorSet,
       delay: 0,
       swayPhase: Math.random() * Math.PI * 2,
@@ -315,7 +320,7 @@ export function FlowerGardenScene() {
       <GlowParticles count={22} />
 
       {/* Garden container */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '80%', zIndex: 3 }}>
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '85%', zIndex: 3 }}>
         {/* Base roses */}
         {BASE_ROSES.map((rose) => (
           <RoseSVG key={rose.id} rose={rose} allBloom={allBloom} />
