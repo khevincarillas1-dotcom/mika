@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAppStore } from '@/app/store'
+import { supabase } from '@/lib/supabase'
 
 const DEFAULT_FINAL_MESSAGE = `Through every season, every moment, and every lifetime,\nI would still choose you.\n\nHappy Monthsary, my love.\n\nForever yours.`
 
@@ -82,11 +83,16 @@ const ROSE_POSITIONS = [
 
 export function FinalSurpriseScene() {
   const restartJourney = useAppStore((s) => s.restartJourney)
-  const settings = useAppStore((s) => s.settings)
-  const finalMessage = (settings?.final_message as string) || DEFAULT_FINAL_MESSAGE
-  const signature = (settings?.my_name as string) || 'Your Love'
-
+  const [finalMessage, setFinalMessage] = useState(DEFAULT_FINAL_MESSAGE)
+  const [signature, setSignature] = useState('Your Love')
   const [phase, setPhase] = useState<'dark' | 'reveal' | 'message'>('dark')
+
+  useEffect(() => {
+    supabase.from('surprise_settings').select('final_message').single()
+      .then(({ data }) => { if (data?.final_message) setFinalMessage(data.final_message) })
+    supabase.from('website_settings').select('my_name').single()
+      .then(({ data }) => { if (data?.my_name) setSignature(data.my_name) })
+  }, [])
 
   useEffect(() => {
     const t1 = setTimeout(() => setPhase('reveal'), 1200)

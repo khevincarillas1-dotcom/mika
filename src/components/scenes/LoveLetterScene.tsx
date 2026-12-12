@@ -4,6 +4,7 @@ import { FloatingPetals } from '@/components/ui/FloatingPetals'
 import { GlowParticles } from '@/components/ui/GlowParticles'
 import { ContinueButton } from '@/components/ui/SceneTransition'
 import { useAppStore } from '@/app/store'
+import { supabase } from '@/lib/supabase'
 
 const DEFAULT_LETTER = `To my favorite person,
 
@@ -56,11 +57,22 @@ function useTypewriter(text: string, speed = 25, active = false) {
 export function LoveLetterScene() {
   const nextScene = useAppStore((s) => s.nextScene)
   const markComplete = useAppStore((s) => s.markSceneComplete)
-  const settings = useAppStore((s) => s.settings)
 
-  const letterContent = (settings?.letter_content as string) || DEFAULT_LETTER
-  const secretMessage = (settings?.secret_message as string) || DEFAULT_SECRET
-  const signature = (settings?.letter_signature as string) || 'Forever yours'
+  const [letterContent, setLetterContent] = useState(DEFAULT_LETTER)
+  const [secretMessage, setSecretMessage] = useState(DEFAULT_SECRET)
+  const [signature, setSignature] = useState('Forever yours')
+
+  // Load letter directly from Supabase
+  useEffect(() => {
+    supabase.from('love_letters').select('*').single()
+      .then(({ data }) => {
+        if (data) {
+          if (data.content) setLetterContent(data.content)
+          if (data.secret_message) setSecretMessage(data.secret_message)
+          if (data.signature) setSignature(data.signature)
+        }
+      })
+  }, [])
 
   const [phase, setPhase] = useState<'envelope' | 'opening' | 'reading' | 'done'>('envelope')
   const [showSecret, setShowSecret] = useState(false)

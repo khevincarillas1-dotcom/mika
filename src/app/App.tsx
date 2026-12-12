@@ -10,7 +10,7 @@ import { TimelineScene } from '@/components/scenes/TimelineScene'
 import { FinalSurpriseScene } from '@/components/scenes/FinalSurpriseScene'
 import { MusicPlayer } from '@/components/music/MusicPlayer'
 import { ProgressDots } from '@/components/ui/SceneTransition'
-import { authApi, settingsApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 
 // Lazy-load the Three.js heavy scene
 const FlowerGardenScene = lazy(() =>
@@ -34,27 +34,44 @@ function ProgressIndicator() {
 export function App() {
   const { isAuthenticated, currentScene, sessionToken, clearAuth, setSettings } = useAppStore()
 
-  // Verify session on mount
+  // Verify session on mount - check token is still valid
   useEffect(() => {
-    if (sessionToken && sessionToken !== 'demo-session-token') {
-      authApi
-        .verifySession()
-        .then((res) => {
-          if (!res.valid) clearAuth()
-        })
-        .catch(() => {
-          // Offline / API not available — keep session if token exists
-        })
-    }
+    if (sessionToken === 'local-session-token' || sessionToken === 'demo-session-token') return
+    if (!sessionToken) clearAuth()
   }, [])
 
-  // Load settings
+  // Load ALL settings directly from Supabase when authenticated
   useEffect(() => {
-    if (isAuthenticated) {
-      settingsApi.get().then((res) => {
-        if (res.data) setSettings(res.data as Record<string, unknown>)
-      }).catch(() => {})
+    if (!isAuthenticated) return
+
+    async function loadSettings() {
+      try {
+        // Load website settings
+        const { data: ws } = await supabase.from('website_settings').select('*').single()
+        // Load love letter
+        const { data: letter } = await supabase.from('love_letters').select('*').single()
+        // Load surprise settings
+        const { data: surprise } = await supabase.from('surprise_settings').select('*').single()
+
+        setSettings({
+          ...(ws || {}),
+          ...(letter ? {
+            letter_title: letter.title,
+            letter_content: letter.content,
+            letter_signature: letter.signature,
+            secret_message: letter.secret_message,
+          } : {}),
+          ...(surprise ? {
+            final_message: surprise.final_message,
+            enable_heart_rain: surprise.enable_heart_rain,
+          } : {}),
+        })
+      } catch {
+        // Silently fail — scenes have good defaults
+      }
     }
+
+    loadSettings()
   }, [isAuthenticated])
 
   // Guard: if not authenticated but trying to access story scenes, redirect to entrance

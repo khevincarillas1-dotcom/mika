@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAppStore } from '@/app/store'
-import { musicApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 import type { MusicTrack } from '@/types'
 
 const DEMO_TRACKS: MusicTrack[] = [
@@ -72,15 +72,36 @@ export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const hasUserInteracted = useRef(false)
 
-  // All hooks must be called before any early return
+  // Load tracks directly from Supabase with signed URLs
   useEffect(() => {
-    musicApi
-      .list()
-      .then((res) => {
-        const data = (res.data as MusicTrack[]) || []
-        setTracks(data.length > 0 ? data : DEMO_TRACKS)
-      })
-      .catch(() => setTracks(DEMO_TRACKS))
+    async function loadTracks() {
+      try {
+        const { data, error } = await supabase
+          .from('music_tracks')
+          .select('*')
+          .order('display_order')
+
+        if (error || !data || data.length === 0) {
+          setTracks(DEMO_TRACKS)
+          return
+        }
+
+        // Get signed URLs for each track
+        const withUrls = await Promise.all(
+          data.map(async (track) => {
+            if (!track.storage_path) return track
+            const { data: urlData } = await supabase.storage
+              .from('music')
+              .createSignedUrl(track.storage_path, 7200)
+            return { ...track, public_url: urlData?.signedUrl }
+          })
+        )
+        setTracks(withUrls as MusicTrack[])
+      } catch {
+        setTracks(DEMO_TRACKS)
+      }
+    }
+    loadTracks()
   }, [])
 
   // Create/update audio element

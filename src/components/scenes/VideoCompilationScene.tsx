@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ContinueButton } from '@/components/ui/SceneTransition'
 import { useAppStore } from '@/app/store'
-import { videosApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 import type { Video } from '@/types'
 
 const DEMO_VIDEOS: Video[] = [
@@ -32,13 +32,36 @@ export function VideoCompilationScene() {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    videosApi
-      .list()
-      .then((res) => {
-        const data = (res.data as Video[]) || []
-        setVideos(data.length > 0 ? data : DEMO_VIDEOS)
-      })
-      .catch(() => setVideos(DEMO_VIDEOS))
+    async function loadVideos() {
+      try {
+        const { data, error } = await supabase
+          .from('videos')
+          .select('*')
+          .order('display_order')
+
+        if (error || !data || data.length === 0) {
+          setVideos(DEMO_VIDEOS)
+          return
+        }
+
+        const withUrls = await Promise.all(
+          data.map(async (video) => {
+            if (!video.storage_path) return video
+            const { data: urlData } = await supabase.storage
+              .from('videos')
+              .createSignedUrl(video.storage_path, 7200)
+            const { data: thumbData } = video.thumbnail_path
+              ? await supabase.storage.from('videos').createSignedUrl(video.thumbnail_path, 7200)
+              : { data: null }
+            return { ...video, public_url: urlData?.signedUrl, thumbnail_url: thumbData?.signedUrl }
+          })
+        )
+        setVideos(withUrls as Video[])
+      } catch {
+        setVideos(DEMO_VIDEOS)
+      }
+    }
+    loadVideos()
   }, [])
 
   useEffect(() => {

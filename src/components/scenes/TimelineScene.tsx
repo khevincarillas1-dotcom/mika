@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FloatingPetals } from '@/components/ui/FloatingPetals'
 import { ContinueButton } from '@/components/ui/SceneTransition'
 import { useAppStore } from '@/app/store'
-import { timelineApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 import type { TimelineMilestone } from '@/types'
 
 const DEMO_MILESTONES: TimelineMilestone[] = [
@@ -171,13 +171,22 @@ export function TimelineScene() {
     (settings?.relationship_start_date as string) || '2024-02-14'
 
   useEffect(() => {
-    timelineApi
-      .list()
-      .then((res) => {
-        const data = (res.data as TimelineMilestone[]) || []
-        setMilestones(data.length > 0 ? data : DEMO_MILESTONES)
-      })
-      .catch(() => setMilestones(DEMO_MILESTONES))
+    async function loadTimeline() {
+      try {
+        const { data, error } = await supabase
+          .from('relationship_timeline')
+          .select('*')
+          .order('display_order')
+        if (error || !data || data.length === 0) {
+          setMilestones(DEMO_MILESTONES)
+          return
+        }
+        setMilestones(data as TimelineMilestone[])
+      } catch {
+        setMilestones(DEMO_MILESTONES)
+      }
+    }
+    loadTimeline()
   }, [])
 
   const handleContinue = () => {

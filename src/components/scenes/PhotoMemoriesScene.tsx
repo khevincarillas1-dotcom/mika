@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FloatingPetals } from '@/components/ui/FloatingPetals'
 import { ContinueButton } from '@/components/ui/SceneTransition'
 import { useAppStore } from '@/app/store'
-import { photosApi } from '@/lib/api'
+import { supabase } from '@/lib/supabase'
 import type { Photo } from '@/types'
 
 // Demo photos shown when no real photos are uploaded
@@ -83,14 +83,36 @@ export function PhotoMemoriesScene() {
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    photosApi
-      .list()
-      .then((res) => {
-        const data = (res.data as Photo[]) || []
-        setPhotos(data.length > 0 ? data : DEMO_PHOTOS)
-      })
-      .catch(() => setPhotos(DEMO_PHOTOS))
-      .finally(() => setLoaded(true))
+    async function loadPhotos() {
+      try {
+        const { data, error } = await supabase
+          .from('photos')
+          .select('*')
+          .order('display_order')
+
+        if (error || !data || data.length === 0) {
+          setPhotos(DEMO_PHOTOS)
+          setLoaded(true)
+          return
+        }
+
+        // Get signed URLs
+        const withUrls = await Promise.all(
+          data.map(async (photo) => {
+            if (!photo.storage_path) return photo
+            const { data: urlData } = await supabase.storage
+              .from('photos')
+              .createSignedUrl(photo.storage_path, 3600)
+            return { ...photo, public_url: urlData?.signedUrl }
+          })
+        )
+        setPhotos(withUrls as Photo[])
+      } catch {
+        setPhotos(DEMO_PHOTOS)
+      }
+      setLoaded(true)
+    }
+    loadPhotos()
   }, [])
 
   const current = photos[currentIndex]
