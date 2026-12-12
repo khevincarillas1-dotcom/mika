@@ -119,6 +119,9 @@ export function ProgressDots({ total, current }: { total: number; current: numbe
         display: 'flex',
         gap: '8px',
         zIndex: 50,
+        // Keep away from right-side music player
+        paddingRight: '180px',
+        paddingLeft: '0px',
       }}
     >
       {Array.from({ length: total }).map((_, i) => (

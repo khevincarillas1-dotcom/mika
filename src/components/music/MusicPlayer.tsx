@@ -155,13 +155,14 @@ export function MusicPlayer() {
     <div
       style={{
         position: 'fixed',
-        bottom: '20px',
-        right: '16px',
+        bottom: '80px',  // above the progress dots and continue buttons
+        right: '12px',
         zIndex: 200,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
         gap: '8px',
+        maxWidth: '180px', // prevent overflow on small screens
       }}
     >
       {/* Expanded panel */}
@@ -287,14 +288,15 @@ export function MusicPlayer() {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
-          background: 'rgba(10,2,8,0.9)',
-          border: '1px solid rgba(232,113,138,0.3)',
+          gap: '6px',
+          background: 'rgba(10,2,8,0.92)',
+          border: '1px solid rgba(232,113,138,0.35)',
           borderRadius: '30px',
-          padding: '8px 14px',
+          padding: '6px 10px',
           backdropFilter: 'blur(20px)',
           boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
           cursor: 'pointer',
+          maxWidth: '160px',
         }}
         onClick={handleTogglePlay}
         whileHover={{ scale: 1.03 }}
@@ -305,11 +307,12 @@ export function MusicPlayer() {
           style={{
             color: '#D4AF7A',
             fontFamily: 'Lora, serif',
-            fontSize: '0.75rem',
-            maxWidth: '80px',
+            fontSize: '0.68rem',
+            maxWidth: '65px',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
+            flexShrink: 1,
           }}
           onClick={(e) => { e.stopPropagation(); setExpanded((x) => !x) }}
         >
